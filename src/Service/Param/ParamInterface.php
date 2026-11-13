@@ -13,7 +13,7 @@ interface ParamInterface
      * @return array|string
      * @throws Exception
      */
-    public function findByName(array $values, string $modelType = null, string $modelId = null);
+    public function findByName(array $values, ?string $modelType = null, ?string $modelId = null);
 
     /**
      * @param string $name
@@ -22,6 +22,6 @@ interface ParamInterface
      * @return array|string
      * @throws Exception
      */
-    public function findOneByName(string $name, string $modelType = null, string $modelId = null);
+    public function findOneByName(string $name, ?string $modelType = null, ?string $modelId = null);
 
 }

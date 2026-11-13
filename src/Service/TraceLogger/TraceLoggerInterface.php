@@ -25,7 +25,7 @@ interface TraceLoggerInterface
      * @param string|null $traceGroup
      * @return TraceLogger
      */
-    public function addTrace(string $key, $value, string $traceGroup = null): TraceLogger;
+    public function addTrace(string $key, $value, ?string $traceGroup = null): TraceLogger;
 
     /**
      * @param string $key
@@ -34,7 +34,7 @@ interface TraceLoggerInterface
      * @param string|null $traceGroup
      * @return TraceLogger
      */
-    public function addTraceWithSerializedObject(string $key, $object, array $groups = null, string $traceGroup = null): TraceLogger;
+    public function addTraceWithSerializedObject(string $key, $object, ?array $groups = null, ?string $traceGroup = null): TraceLogger;
 
     /**
      * @param string $key
@@ -42,27 +42,27 @@ interface TraceLoggerInterface
      * @param string|null $traceGroup
      * @return TraceLogger
      */
-    public function addTraceWithJsonValue(string $key, $value, string $traceGroup = null): TraceLogger;
+    public function addTraceWithJsonValue(string $key, $value, ?string $traceGroup = null): TraceLogger;
 
     /**
      * @param string|null $traceGroup
      * @return TraceLogger
      */
-    public function clearTrace(string $traceGroup = null): TraceLogger;
-
-    /**
-     * @param string $message
-     * @param string|null $traceGroup
-     * @return TraceLogger
-     */
-    public function info(string $message, string $traceGroup = null): TraceLogger;
+    public function clearTrace(?string $traceGroup = null): TraceLogger;
 
     /**
      * @param string $message
      * @param string|null $traceGroup
      * @return TraceLogger
      */
-    public function error(string $message, string $traceGroup = null): TraceLogger;
+    public function info(string $message, ?string $traceGroup = null): TraceLogger;
+
+    /**
+     * @param string $message
+     * @param string|null $traceGroup
+     * @return TraceLogger
+     */
+    public function error(string $message, ?string $traceGroup = null): TraceLogger;
 
     /**
      * @param Response $response
@@ -79,7 +79,7 @@ interface TraceLoggerInterface
      * @param string|null $traceGroup
      * @return array
      */
-    public function prepareData(string $traceGroup = null): array;
+    public function prepareData(?string $traceGroup = null): array;
 
     /**
      * @return bool

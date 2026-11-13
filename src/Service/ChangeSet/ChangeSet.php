@@ -75,7 +75,7 @@ class ChangeSet implements ChangeSetInterface
      * @param string $format
      * @return string
      */
-    protected function serializeWithCircularRefHandler($object, array $groups = null, string $format = 'json'): string
+    protected function serializeWithCircularRefHandler($object, ?array $groups = null, string $format = 'json'): string
     {
         return $this->serializer->serialize($object, $format, array_merge(
             [

@@ -85,7 +85,7 @@ class HttpClient implements HttpClientInterface
      * @return array [status, message, response]
      * @throws HttpException
      */
-    public function post(string $url, $body, Closure $dataValidator = null, array $query = [], string $appKey = null, array $headers = [], bool $ignoreResponse = false): array
+    public function post(string $url, $body, ?Closure $dataValidator = null, array $query = [], ?string $appKey = null, array $headers = [], bool $ignoreResponse = false): array
     {
         return $this->request('POST', $url, ['body' => $body, 'query' => $query, 'headers' => $headers], $appKey, $dataValidator, $ignoreResponse);
     }
@@ -101,7 +101,7 @@ class HttpClient implements HttpClientInterface
      * @return array [status, message, response]
      * @throws HttpException
      */
-    public function put(string $url, $body, Closure $dataValidator = null, array $query = [], string $appKey = null, array $headers = [], bool $ignoreResponse = false): array
+    public function put(string $url, $body, ?Closure $dataValidator = null, array $query = [], ?string $appKey = null, array $headers = [], bool $ignoreResponse = false): array
     {
         return $this->request('PUT', $url, ['body' => $body, 'query' => $query, 'headers' => $headers], $appKey, $dataValidator, $ignoreResponse);
     }
@@ -116,7 +116,7 @@ class HttpClient implements HttpClientInterface
      * @return array [status, message, response]
      * @throws HttpException
      */
-    public function get(string $url, array $query = [], Closure $dataValidator = null, string $appKey = null, array $headers = [], bool $ignoreResponse = false): array
+    public function get(string $url, array $query = [], ?Closure $dataValidator = null, ?string $appKey = null, array $headers = [], bool $ignoreResponse = false): array
     {
         return $this->request('GET', $url, ['query' => $query, 'headers' => $headers], $appKey, $dataValidator, $ignoreResponse);
     }
@@ -131,7 +131,7 @@ class HttpClient implements HttpClientInterface
      * @return array [status, message, response]
      * @throws HttpException
      */
-    protected function request(string $method, string $url, array $options, string $appKey = null, Closure $dataValidator = null, bool $ignoreResponse = false): array
+    protected function request(string $method, string $url, array $options, ?string $appKey = null, ?Closure $dataValidator = null, bool $ignoreResponse = false): array
     {
         $options = array_merge($options, self::DEFAULT_OPTIONS);
 
@@ -179,7 +179,7 @@ class HttpClient implements HttpClientInterface
      * @param Closure|null $dataValidator
      * @return array [status, message]
      */
-    protected function validateResponse(array $response, Closure $dataValidator = null): array
+    protected function validateResponse(array $response, ?Closure $dataValidator = null): array
     {
         $violations = $this->validator->validate(new HttpResponse($response));
 

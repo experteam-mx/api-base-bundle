@@ -24,7 +24,7 @@ interface HttpClientInterface
      * @return array [status, message, response]
      * @throws HttpException
      */
-    public function post(string $url, $body, Closure $dataValidator = null, array $query = [], string $appKey = null, array $headers = [], bool $ignoreResponse = false): array;
+    public function post(string $url, $body, ?Closure $dataValidator = null, array $query = [], ?string $appKey = null, array $headers = [], bool $ignoreResponse = false): array;
 
     /**
      * @param string $url
@@ -37,7 +37,7 @@ interface HttpClientInterface
      * @return array [status, message, response]
      * @throws HttpException
      */
-    public function put(string $url, $body, Closure $dataValidator = null, array $query = [], string $appKey = null, array $headers = [], bool $ignoreResponse = false): array;
+    public function put(string $url, $body, ?Closure $dataValidator = null, array $query = [], ?string $appKey = null, array $headers = [], bool $ignoreResponse = false): array;
 
     /**
      * @param string $url
@@ -49,5 +49,5 @@ interface HttpClientInterface
      * @return array [status, message, response]
      * @throws HttpException
      */
-    public function get(string $url, array $query = [], Closure $dataValidator = null, string $appKey = null, array $headers = [], bool $ignoreResponse = false): array;
+    public function get(string $url, array $query = [], ?Closure $dataValidator = null, ?string $appKey = null, array $headers = [], bool $ignoreResponse = false): array;
 }

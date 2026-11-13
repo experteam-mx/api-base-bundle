@@ -203,7 +203,7 @@ class Common
      * @param bool $jsonContentType
      * @return array
      */
-    public static function httpRequest(HttpClientInterface $httpClient, string $method, string $url, ?User $user, string|array $payload, array $result = [Literal::SUCCESS => false], bool $checkData = true, string $serviceName = '', array $headers = null, bool $jsonContentType = false): array
+    public static function httpRequest(HttpClientInterface $httpClient, string $method, string $url, ?User $user, string|array $payload, array $result = [Literal::SUCCESS => false], bool $checkData = true, string $serviceName = '', ?array $headers = null, bool $jsonContentType = false): array
     {
         try {
             $options = [

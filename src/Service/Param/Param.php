@@ -60,7 +60,7 @@ class Param implements ParamInterface
      * @return array|string
      * @throws Exception
      */
-    public function findByName(array $values, string $modelType = null, string $modelId = null)
+    public function findByName(array $values, ?string $modelType = null, ?string $modelId = null)
     {
         $result = [];
         $cfgParams = $this->parameterBag->get('experteam_api_base.params');
@@ -126,7 +126,7 @@ class Param implements ParamInterface
      * @return array|string
      * @throws Exception
      */
-    public function findOneByName(string $name, string $modelType = null, string $modelId = null)
+    public function findOneByName(string $name, ?string $modelType = null, ?string $modelId = null)
     {
         return $this->findByName([$name], $modelType, $modelId);
     }

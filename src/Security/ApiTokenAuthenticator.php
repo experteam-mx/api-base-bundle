@@ -178,7 +178,7 @@ class ApiTokenAuthenticator extends AbstractAuthenticator implements Authenticat
      * @return Response
      * @throws Exception
      */
-    public function start(Request $request, AuthenticationException $authException = null): Response
+    public function start(Request $request, ?AuthenticationException $authException = null): Response
     {
         throw new HttpException(401, 'Unauthorized.');
     }

@@ -179,7 +179,7 @@ class TraceLogger implements TraceLoggerInterface
      * @param string|null $traceGroup
      * @return TraceLogger
      */
-    public function addTrace(string $key, $value, string $traceGroup = null): TraceLogger
+    public function addTrace(string $key, $value, ?string $traceGroup = null): TraceLogger
     {
         $group = $traceGroup ?? self::DEFAULT;
 
@@ -199,7 +199,7 @@ class TraceLogger implements TraceLoggerInterface
      * @param string|null $traceGroup
      * @return TraceLogger
      */
-    public function addTraceWithSerializedObject(string $key, $object, array $groups = null, string $traceGroup = null): TraceLogger
+    public function addTraceWithSerializedObject(string $key, $object, ?array $groups = null, ?string $traceGroup = null): TraceLogger
     {
         return $this->addTrace(
             $key,
@@ -214,7 +214,7 @@ class TraceLogger implements TraceLoggerInterface
      * @param string|null $traceGroup
      * @return TraceLogger
      */
-    public function addTraceWithJsonValue(string $key, $value, string $traceGroup = null): TraceLogger
+    public function addTraceWithJsonValue(string $key, $value, ?string $traceGroup = null): TraceLogger
     {
         return $this->addTrace(
             $key,
@@ -227,7 +227,7 @@ class TraceLogger implements TraceLoggerInterface
      * @param string|null $traceGroup
      * @return TraceLogger
      */
-    public function clearTrace(string $traceGroup = null): TraceLogger
+    public function clearTrace(?string $traceGroup = null): TraceLogger
     {
         $group = $traceGroup ?? self::DEFAULT;
 
@@ -242,7 +242,7 @@ class TraceLogger implements TraceLoggerInterface
      * @param string|null $traceGroup
      * @return TraceLogger
      */
-    public function info(string $message, string $traceGroup = null): TraceLogger
+    public function info(string $message, ?string $traceGroup = null): TraceLogger
     {
         $data = $this->prepareData($traceGroup);
 
@@ -259,7 +259,7 @@ class TraceLogger implements TraceLoggerInterface
      * @param string|null $traceGroup
      * @return TraceLogger
      */
-    public function error(string $message, string $traceGroup = null): TraceLogger
+    public function error(string $message, ?string $traceGroup = null): TraceLogger
     {
         $data = $this->prepareData($traceGroup);
 
@@ -302,7 +302,7 @@ class TraceLogger implements TraceLoggerInterface
      * @param string|null $traceGroup
      * @return array
      */
-    public function prepareData(string $traceGroup = null): array
+    public function prepareData(?string $traceGroup = null): array
     {
         return array_merge([
             'request' => $this->request,
@@ -351,7 +351,7 @@ class TraceLogger implements TraceLoggerInterface
      * @param array|null $groups
      * @return string
      */
-    protected function serializeWithCircularRefHandler($object, array $groups = null): string
+    protected function serializeWithCircularRefHandler($object, ?array $groups = null): string
     {
         $context = [
             'circular_reference_handler' => function ($object) {
