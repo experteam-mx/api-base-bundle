@@ -86,6 +86,15 @@ class Configuration implements ConfigurationInterface
                         ->scalarNode('attach_request_info')->defaultValue(false)->end()
                     ->end()
                 ->end()
+                ->arrayNode('supervisor_alert')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->scalarNode('sender_address')->defaultValue('')->end()
+                        ->scalarNode('sender_name')->defaultValue('')->end()
+                        ->scalarNode('remote_url')->defaultValue('')->end()
+                        ->scalarNode('app_key')->defaultValue('')->end()
+                    ->end()
+                ->end()
             ->end();
 
         return $treeBuilder;

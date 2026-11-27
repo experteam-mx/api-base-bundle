@@ -24,6 +24,7 @@ class ExperteamApiBaseExtension extends Extension
         $container->setParameter('experteam_api_base.etag', $config['etag']);
         $container->setParameter('experteam_api_base.auth', $config['auth']);
         $container->setParameter('experteam_api_base.delay_alert', $config['delay_alert']);
+        $container->setParameter('experteam_api_base.supervisor_alert', $config['supervisor_alert']);
     }
 
 }
