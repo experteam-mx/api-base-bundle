@@ -2,4 +2,6 @@
 .gitignore export-ignore
 composer.lock export-ignore
 vendor/ export-ignore
+tests/ export-ignore
+phpunit.xml.dist export-ignore
 .idea/ export-ignore

@@ -33,10 +33,15 @@
         "symfony/validator": "7.4.*"
     },
     "require-dev": {
+        "phpunit/phpunit": "^11.5",
         "symfony/dotenv": "7.4.*",
         "symfony/flex": "^2",
         "symfony/framework-bundle": "7.4.*",
+        "symfony/mailer": "7.4.*",
         "symfony/phpunit-bridge": "7.4.*"
+    },
+    "suggest": {
+        "symfony/mailer": "Sends the Supervisor FATAL alert by SMTP instead of the API Services email route"
     },
     "autoload": {
         "psr-4": {

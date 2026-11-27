@@ -87,6 +87,21 @@
             <tag name="console.command" command="experteam:doctrine:migrations:upgrade"/>
         </service>
 
+        <service id="api_base.supervisor_fatal_alert" class="Experteam\ApiBaseBundle\Service\SupervisorFatalAlert\SupervisorFatalAlert" public="true">
+            <argument key="$elkLogger" type="service" id="Experteam\ApiBaseBundle\Service\ELKLogger\ELKLoggerInterface"/>
+            <argument key="$httpClient" type="service" id="Symfony\Contracts\HttpClient\HttpClientInterface"/>
+            <argument key="$parameterBag" type="service" id="Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface"/>
+            <argument key="$mailer" type="service" id="Symfony\Component\Mailer\MailerInterface" on-invalid="null"/>
+            <argument key="$namespace">%env(default::MY_POD_NAMESPACE)%</argument>
+            <argument key="$recipient">%env(default::SUPERVISOR_FATAL_ALERT_EMAIL)%</argument>
+        </service>
+        <service id="Experteam\ApiBaseBundle\Service\SupervisorFatalAlert\SupervisorFatalAlertInterface" alias="api_base.supervisor_fatal_alert"/>
+
+        <service id="Experteam\ApiBaseBundle\Command\SupervisorFatalAlertCommand">
+            <argument key="$supervisorFatalAlert" type="service" id="Experteam\ApiBaseBundle\Service\SupervisorFatalAlert\SupervisorFatalAlertInterface"/>
+            <tag name="console.command" command="experteam:supervisor:fatal-alert"/>
+        </service>
+
         <service id="api_base.transaction" class="Experteam\ApiBaseBundle\Service\Transaction\Transaction" public="true">
             <argument key="$redis" type="service" id="Redis"/>
             <argument key="$parameterBag" type="service" id="Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface"/>

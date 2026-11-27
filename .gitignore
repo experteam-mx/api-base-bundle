@@ -2,7 +2,6 @@
 /config/
 /public/
 /templates/
-/tests/
 /translations/
 /var/
 /vendor/
@@ -13,7 +12,6 @@ phpunit.xml
 .phpunit
 .phpunit.result.cache
 /tests/bootstrap.php
-phpunit.xml.dist
 /.env
 /.env.test
 /.env.local
