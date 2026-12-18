@@ -2,6 +2,11 @@
 
 Notable changes to this package. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [5.0.3] - 2026-12-17
+
+### Fixed
+- A route that does not exist, a method the route does not allow, or a record that does not exist now responds 404 or 405 with status `fail` and a generic message, without the internal URL or class names.
+
 ## [5.0.2] - 2026-11-26
 
 ### Added
