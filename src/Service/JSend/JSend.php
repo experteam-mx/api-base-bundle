@@ -14,6 +14,8 @@ use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class JSend implements JSendInterface
 {
@@ -94,7 +96,7 @@ class JSend implements JSendInterface
                 $message = $data['message'];
             }
 
-            if (in_array($statusCode, [400, 401, 403])) {
+            if (in_array($statusCode, [400, 401, 403, 404, 405])) {
                 $status = 'fail';
 
                 if (isset($message)) {
@@ -166,9 +168,14 @@ class JSend implements JSendInterface
          */
         if ($e instanceof HttpException || $e->getMessage() == 'Unauthorized.') {
             $errorCode = $e instanceof HttpException ? $e->getStatusCode() : 500;
+            $message = match (true) {
+                $e instanceof NotFoundHttpException => 'Not found.',
+                $e instanceof MethodNotAllowedHttpException => 'Method not allowed.',
+                default => $e->getMessage(),
+            };
             $event->setResponse(new JsonResponse([
                 'code' => $errorCode,
-                'message' => $e->getMessage()
+                'message' => $message
             ], $errorCode));
         }
 
